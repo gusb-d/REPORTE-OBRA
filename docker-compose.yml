@@ -1,0 +1,40 @@
+# Uso:
+#   docker compose up -d --build        -> app en http://localhost:8080 + recordatorios
+#   docker compose --profile dev up dev -> modo desarrollo con recarga en http://localhost:5173
+#   Logs en ./logs (app-*.log y recordatorios-*.log)
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      LOG_RETENCION_DIAS: "90"
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  recordatorios:
+    build:
+      context: .
+      dockerfile: recordatorios/Dockerfile
+    env_file:
+      - path: recordatorios/.env
+        required: false
+    environment:
+      HORAS_RECORDATORIO: "09:00,16:00"
+      LOG_RETENCION_DIAS: "90"
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  # Desarrollo: Vite dentro del contenedor, recarga al guardar.
+  dev:
+    profiles: ["dev"]
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci --no-audit --no-fund && npx vite --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/app
+      - /app/node_modules

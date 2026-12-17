@@ -1,0 +1,10 @@
+{
+  "name": "recordatorios-obra",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "enviar": "node --env-file=.env recordatorios.mjs",
+    "prueba": "node --env-file=.env recordatorios.mjs --prueba --forzar"
+  }
+}

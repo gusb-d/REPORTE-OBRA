@@ -1,0 +1,30 @@
+/* Colores de la marca. Ionic usa estas variables en todos sus componentes. */
+:root {
+  --ion-color-primary: #a8261f;
+  --ion-color-primary-rgb: 168, 38, 31;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #94211b;
+  --ion-color-primary-tint: #b13c35;
+
+  --ion-color-success: #2e7d32;
+  --ion-color-success-rgb: 46, 125, 50;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #286e2c;
+  --ion-color-success-tint: #438a47;
+
+  --ion-font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --menu-fondo: #141414;
+}
+
+/* Modo oscuro: Ionic agrega la clase .ion-palette-dark al <html> */
+.ion-palette-dark {
+  --ion-color-primary: #e5544b;
+  --ion-color-primary-rgb: 229, 84, 75;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #ca4a42;
+  --ion-color-primary-tint: #e8655d;
+  --menu-fondo: #0b0b0b;
+}
