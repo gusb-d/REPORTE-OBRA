@@ -90,7 +90,7 @@ export function permisos(s: Sesion = estado) {
     verPanelGerente: ger,
     verMisProyectos: usr,
     enviarReportes: usr || adm,
-    asignar: adm,
+    asignar: adm || ana,
     aprobar: adm || apr,
     editarArchivos: adm || apr,
     eliminar: adm,

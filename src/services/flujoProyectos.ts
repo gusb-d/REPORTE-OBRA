@@ -11,7 +11,7 @@ const listaHtml = (ps: Proyecto[]) => `<ul>${ps.map((p) => `<li><b>${escapar(p.s
 
 /** Asigna residente y/o gerente (solo Administrador). Avisa al nuevo y al anterior. */
 export async function asignarProyectos(proyectos: Proyecto[], { residenteId, gerenteId }: { residenteId?: number; gerenteId?: number }) {
-  if (!permisos().asignar) throw new Error('Solo un administrador puede asignar proyectos.')
+  if (!permisos().asignar) throw new Error('No tienes permiso para asignar proyectos.')
   const errores: string[] = []
   const ganados: Proyecto[] = []
   const perdidos = new Map<number, Proyecto[]>()
